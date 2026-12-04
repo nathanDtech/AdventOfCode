@@ -4,6 +4,6 @@ internal interface IDay
 {
     int DayNumber { get; }
 
-    ValueTask<string> GetPartOneResult();
-    ValueTask<string> GetPartTwoResult();
+    Task<string> GetPartOneResult(StreamReader inputReader);
+    Task<string> GetPartTwoResult(StreamReader inputReader);
 }

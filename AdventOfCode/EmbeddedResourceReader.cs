@@ -4,21 +4,14 @@ namespace AdventOfCode;
 
 public static class EmbeddedResourceReader
 {
-    public static string ReadEmbeddedResourceAsText(string resourceName)
-    {
-        using var resourceStream = ReadEmbeddedResourceStream(resourceName);
-        using var resourceStreamReader = new StreamReader(resourceStream);
-        return resourceStreamReader.ReadToEnd();
-    }
-
-    public static Stream ReadEmbeddedResourceStream(string resourceName)
+    public static Stream GetDayPuzzleInputStream(string dayNamespace)
     {
         var executingAssembly = Assembly.GetExecutingAssembly();
-        var rootNamespace = executingAssembly.GetName().Name;
+        var resourceNames = executingAssembly.GetManifestResourceNames();
 
-        var resourceFullName = $"{rootNamespace}.{resourceName}";
+        var resourceNameForDay = resourceNames.FirstOrDefault(x => x.StartsWith(dayNamespace) && x.EndsWith(".txt"))
+            ?? throw new InvalidOperationException($"Embedded resource not found in '{dayNamespace}'.");
 
-        return executingAssembly.GetManifestResourceStream(resourceFullName)
-               ?? throw new InvalidOperationException($"Embedded resource '{resourceFullName}' not found.");
+        return executingAssembly.GetManifestResourceStream(resourceNameForDay)!;
     }
 }

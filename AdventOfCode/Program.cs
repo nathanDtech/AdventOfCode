@@ -8,10 +8,14 @@ var dayInstances = Assembly.GetExecutingAssembly().DefinedTypes
 
 foreach (var day in dayInstances)
 {
+    var dayNamespace = day.GetType().Namespace!;
+    await using var dayResourceStream = EmbeddedResourceReader.GetDayPuzzleInputStream(dayNamespace);
+    var streamReader = new StreamReader(dayResourceStream, leaveOpen: true);
+
     string result;
     try
     {
-        result = await day.GetPartOneResult();
+        result = await day.GetPartOneResult(streamReader);
     }
     catch (Exception e)
     {
@@ -20,9 +24,12 @@ foreach (var day in dayInstances)
 
     Console.WriteLine($"Day {day.DayNumber:D2} part 1: {result}");
 
+    dayResourceStream.Position = 0;
+    streamReader.DiscardBufferedData();
+
     try
     {
-        result = await day.GetPartTwoResult();
+        result = await day.GetPartTwoResult(streamReader);
     }
     catch (Exception e)
     {

@@ -4,9 +4,9 @@ internal class Day1 : IDay
 {
     public int DayNumber => 1;
 
-    public async ValueTask<string> GetPartOneResult()
+    public async Task<string> GetPartOneResult(StreamReader inputReader)
     {
-        var numberDic = await ReadNumberCounts();
+        var numberDic = await ReadNumberCounts(inputReader);
 
         var topThreeNumbers = numberDic.OrderByDescending(x => x.Value)
             .Take(3)
@@ -16,9 +16,9 @@ internal class Day1 : IDay
         return result.ToString();
     }
 
-    public async ValueTask<string> GetPartTwoResult()
+    public async Task<string> GetPartTwoResult(StreamReader inputReader)
     {
-        var numberDic = await ReadNumberCounts();
+        var numberDic = await ReadNumberCounts(inputReader);
 
         var bottomThreeNumbers = numberDic.OrderBy(x => x.Value)
             .Take(3)
@@ -38,16 +38,13 @@ internal class Day1 : IDay
         return result;
     }
 
-    private async Task<Dictionary<int, int>> ReadNumberCounts()
+    private async Task<Dictionary<int, int>> ReadNumberCounts(StreamReader inputReader)
     {
-        await using var resourceStream = EmbeddedResourceReader.ReadEmbeddedResourceStream("Day1.day1.txt");
-        using var reader = new StreamReader(resourceStream);
-
         var numberDic = new Dictionary<int, int>();
 
         while (true)
         {
-            var line = await reader.ReadLineAsync();
+            var line = await inputReader.ReadLineAsync();
             if (line is null)
                 break;
 

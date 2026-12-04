@@ -8,16 +8,13 @@ internal class Day4 : IDay
     private const int MaxBarcodeLength = 8;
     private const char UnknownValue = '?';
 
-    public async ValueTask<string> GetPartOneResult()
+    public async Task<string> GetPartOneResult(StreamReader inputReader)
     {
-        await using var barcodeStream = EmbeddedResourceReader.ReadEmbeddedResourceStream("Day4.Barcodes.txt");
-        using var barcodeReader = new StreamReader(barcodeStream);
-
         var barcodeLengthCount = 0;
 
         while (true)
         {
-            var barcode = await barcodeReader.ReadLineAsync();
+            var barcode = await inputReader.ReadLineAsync();
             if (barcode is null)
                 break;
 
@@ -54,16 +51,13 @@ internal class Day4 : IDay
         return true;
     }
 
-    public async ValueTask<string> GetPartTwoResult()
+    public async Task<string> GetPartTwoResult(StreamReader inputReader)
     {
-        await using var barcodeStream = EmbeddedResourceReader.ReadEmbeddedResourceStream("Day4.Barcodes.txt");
-        using var barcodeReader = new StreamReader(barcodeStream);
-
-        var sb = new StringBuilder((int)barcodeStream.Length);
+        var sb = new StringBuilder((int)inputReader.BaseStream.Length);
 
         while (true)
         {
-            var barcodeLine = await barcodeReader.ReadLineAsync();
+            var barcodeLine = await inputReader.ReadLineAsync();
             if (barcodeLine is null)
                 break;
 

@@ -8,16 +8,16 @@ internal class Day2 : IDay
 
     private const string Waypoints = "roygbv";
 
-    public ValueTask<string> GetPartOneResult()
+    public async Task<string> GetPartOneResult(StreamReader inputReader)
     {
-        var program = EmbeddedResourceReader.ReadEmbeddedResourceAsText("Day2.Program.txt");
+        var program = await inputReader.ReadToEndAsync();
         var result = GetDistance(Waypoints[0], program);
-        return ValueTask.FromResult(result.ToString());
+        return result.ToString();
     }
 
-    public ValueTask<string> GetPartTwoResult()
+    public async Task<string> GetPartTwoResult(StreamReader inputReader)
     {
-        var program = EmbeddedResourceReader.ReadEmbeddedResourceAsText("Day2.Program.txt");
+        var program = await inputReader.ReadToEndAsync();
         var waypointCounts = Waypoints.ToDictionary(x => x, x => program.Count(y => y == x));
         var orderedWaypointCounts = waypointCounts.Take(1)
             .Concat(waypointCounts.Skip(1).Reverse());
@@ -31,7 +31,7 @@ internal class Day2 : IDay
 
         var result = GetDistance(Waypoints[0], orderedProgram.ToString());
 
-        return ValueTask.FromResult(result.ToString());
+        return result.ToString();
     }
 
     private int GetDistance(char start, string program)

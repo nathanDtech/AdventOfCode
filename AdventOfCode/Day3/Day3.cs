@@ -7,9 +7,9 @@ internal class Day3 : IDay
     private const char Tree = '#';
     private const char Ground = '.';
 
-    public ValueTask<string> GetPartOneResult()
+    public async Task<string> GetPartOneResult(StreamReader inputReader)
     {
-        var treeMap = GetTreeMap();
+        var treeMap = await GetTreeMap(inputReader);
 
         var xLimit = treeMap.GetUpperBound(0) + 1;
         var yLimit = treeMap.GetUpperBound(1) + 1;
@@ -46,12 +46,12 @@ internal class Day3 : IDay
             }
         }
 
-        return ValueTask.FromResult(treeSquares.ToString());
+        return treeSquares.ToString();
     }
 
-    public ValueTask<string> GetPartTwoResult()
+    public async Task<string> GetPartTwoResult(StreamReader inputReader)
     {
-        var treeMap = GetTreeMap();
+        var treeMap = await GetTreeMap(inputReader);
 
         var xLimit = treeMap.GetUpperBound(0) + 1;
         var yLimit = treeMap.GetUpperBound(1) + 1;
@@ -90,12 +90,12 @@ internal class Day3 : IDay
             }
         }
 
-        return ValueTask.FromResult(treeSquares.ToString());
+        return treeSquares.ToString();
     }
 
-    private char[,] GetTreeMap()
+    private async Task<char[,]> GetTreeMap(StreamReader inputReader)
     {
-        var treeMapString = EmbeddedResourceReader.ReadEmbeddedResourceAsText("Day3.Trees.txt");
+        var treeMapString = await inputReader.ReadToEndAsync();
         var treeMapLines = treeMapString.Split("\r\n");
 
         var treeMap = new char[treeMapLines[0].Length, treeMapLines.Length];
