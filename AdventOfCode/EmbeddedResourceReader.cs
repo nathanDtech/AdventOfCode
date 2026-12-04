@@ -19,6 +19,6 @@ public static class EmbeddedResourceReader
         var resourceFullName = $"{rootNamespace}.{resourceName}";
 
         return executingAssembly.GetManifestResourceStream(resourceFullName)
-               ?? throw new InvalidOperationException($"Embedded resource '{resourceFullName}'");;
+               ?? throw new InvalidOperationException($"Embedded resource '{resourceFullName}' not found.");
     }
 }
