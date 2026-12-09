@@ -12,6 +12,7 @@
     <None Remove="Day4\Barcodes.txt" />
     <None Remove="Day5\Day5.txt" />
     <None Remove="Day6\Day6.txt" />
+    <None Remove="Day7\Day7.txt" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,6 +22,7 @@
     <EmbeddedResource Include="Day4\Barcodes.txt" />
     <EmbeddedResource Include="Day5\Day5.txt" />
     <EmbeddedResource Include="Day6\Day6.txt" />
+    <EmbeddedResource Include="Day7\Day7.txt" />
   </ItemGroup>
 
 </Project>
